@@ -36,6 +36,10 @@
         <span>Active on this site</span>
         <span class="switch"><input type="checkbox" role="switch" id="site" /></span>
       </label>
+      <button class="row" id="show-sites" type="button">
+        <span>Chosen sites</span>
+        <span class="value"><span id="site-count"></span><span aria-hidden="true">›</span></span>
+      </button>
       <label class="row">
         <span>Also hide cookie banners that don’t block the page</span>
         <span class="switch"><input type="checkbox" role="switch" id="banners" /></span>
@@ -61,12 +65,22 @@
       <ol id="list"></ol>
     </section>
 
+    <section class="sites" aria-labelledby="sites-title">
+      <div class="sites-head">
+        <h2 id="sites-title">Chosen sites</h2>
+        <button id="sites-done" type="button">Done</button>
+      </div>
+      <p>With Chosen sites, Tacet runs only where switched on.</p>
+      <div id="sites-list"></div>
+    </section>
+
     <footer>
       <label class="row debug">
         <span>Debug log in the page console</span>
         <span class="switch"><input type="checkbox" role="switch" id="debug" /></span>
       </label>
     </footer>
+    <script src="../sites.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

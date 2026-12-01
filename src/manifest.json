@@ -21,7 +21,7 @@
       "run_at": "document_start",
       "all_frames": false,
       "css": ["content/tacet.css"],
-      "js": ["content/tacet.js"]
+      "js": ["sites.js", "content/tacet.js"]
     }
   ],
   "action": {

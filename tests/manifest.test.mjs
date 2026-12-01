@@ -48,4 +48,14 @@ describe("manifest", () => {
     ];
     for (const file of files) await access(join(root, "src", file));
   });
+
+  // The content script and the popup read where Tacet runs from src/sites.js.
+  test("loads the site rule before the content script and the popup's script", async () => {
+    assert.deepEqual(manifest.content_scripts[0].js, ["sites.js", "content/tacet.js"]);
+    const popup = await readFile(join(root, "src", manifest.action.default_popup), "utf8");
+    assert.deepEqual(
+      [...popup.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]),
+      ["../sites.js", "popup.js"],
+    );
+  });
 });

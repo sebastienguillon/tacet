@@ -1,7 +1,8 @@
 // What Tacet stores when it is installed or updated (src/background.js). The
 // script runs in Node with a stand-in for the extension API; then the unpacked
-// extension is installed in Chromium, where a new install leaves the pages alone
-// until their site is chosen. Playwright cannot install an extension in Firefox.
+// extension is installed in Chromium, where a new install runs on the default
+// sites and leaves the other pages alone until their site is chosen. Playwright
+// cannot install an extension in Firefox.
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -78,7 +79,7 @@ describe("chromium, the unpacked extension", () => {
       viewport: { width: 1200, height: 800 },
       args: [`--disable-extensions-except=${SRC}`, `--load-extension=${SRC}`],
     });
-    await ctx.route(/^https:\/\/news\.example\//, (route) =>
+    await ctx.route(/^https:\/\/(?:news\.example|www\.lemonde\.fr)\//, (route) =>
       route.fulfill({ contentType: "text/html", body: page }),
     );
     worker = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent("serviceworker"));
@@ -96,7 +97,7 @@ describe("chromium, the unpacked extension", () => {
       locked: getComputedStyle(document.documentElement).overflowY === "hidden",
     }));
 
-  test("a new install leaves pages alone until their site is chosen", async (t) => {
+  test("a new install runs on the default sites, and leaves the others alone until chosen", async (t) => {
     // onInstalled may still be storing the mode.
     let s = await stored();
     for (let i = 0; i < 50 && !s.mode; i++) {
@@ -104,6 +105,15 @@ describe("chromium, the unpacked extension", () => {
       s = await stored();
     }
     await t.test("chosen sites is stored", () => assert.deepEqual(s, { mode: "sites" }));
+
+    // The manifest loads src/sites.js into the content script's world first.
+    const known = await ctx.newPage();
+    await known.goto("https://www.lemonde.fr/");
+    await known.waitForTimeout(1500);
+    await t.test("a default site: Tacet runs", async () =>
+      assert.deepEqual(await state(known), { wall: true, locked: false }),
+    );
+    await known.close();
 
     const p = await ctx.newPage();
     await p.goto(`https://${HOST}/`);

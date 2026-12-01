@@ -20,7 +20,7 @@ Comment il les trouve. Tacet reconnaît les outils de consentement les plus rép
 
 Ce qu’il laisse en place. Ce que vous ouvrez vous-même : un formulaire de connexion, un menu, une visionneuse de photos. Quand vous cliquez sur le lien de réglage des cookies d’un site, sa propre fenêtre revient pour que vous y répondiez comme vous l’entendez. Les vérifications anti-robots, comme les CAPTCHA, restent en place.
 
-Vous gardez la main. Le menu de Tacet liste ce qu’il a masqué sur la page et pourquoi. De là, vous pouvez masquer ce qui reste avec Zap now, rétablir la page avec Undo on this page, activer ou désactiver Tacet pour un site, ou laisser en place les bandeaux de cookies qui ne bloquent pas la page. Vous choisissez aussi où il s’exécute : seulement sur les sites que vous activez, sur tous les sites, ou sur aucun. Une fois installé, il ne s’exécute que sur les sites que vous activez, et laisse les autres intacts jusqu’à ce que vous choisissiez tous les sites.
+Vous gardez la main. Le menu de Tacet liste ce qu’il a masqué sur la page et pourquoi. De là, vous pouvez masquer ce qui reste avec Zap now, rétablir la page avec Undo on this page, activer ou désactiver Tacet pour un site, ou laisser en place les bandeaux de cookies qui ne bloquent pas la page. Vous choisissez aussi où il s’exécute : seulement sur les sites choisis, sur tous les sites, ou sur aucun. Une fois installé, il s’exécute sur une première liste de sites d’information et sur les sites que vous activez, et laisse les autres intacts jusqu’à ce que vous choisissiez tous les sites. Son menu liste les sites choisis, et chacun peut être désactivé.
 
 Tacet retire les murs de consentement ; il ne contourne pas les murs payants : les articles réservés aux abonnés le restent.
 

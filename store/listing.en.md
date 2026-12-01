@@ -20,7 +20,7 @@ How it finds them. Tacet recognises the most common consent tools and hides thei
 
 What it leaves alone. What you open yourself: a login form, a menu, a photo viewer. When you click a site's cookie settings link, its own dialog comes back for you to answer as you choose. Anti-bot checks such as CAPTCHAs are left in place.
 
-You stay in control. Tacet's menu lists what it hid on the page and why. From there you can hide what is left with Zap now, restore the page with Undo on this page, switch Tacet on or off for a site, or leave in place the cookie banners that do not block the page. You also choose where it runs: only on the sites you switch on, on all sites, or on none. Once installed, it runs only on the sites you switch on, and leaves every other site alone until you choose all sites.
+You stay in control. Tacet's menu lists what it hid on the page and why. From there you can hide what is left with Zap now, restore the page with Undo on this page, switch Tacet on or off for a site, or leave in place the cookie banners that do not block the page. You also choose where it runs: only on chosen sites, on all sites, or on none. Once installed, it runs on a starting list of news sites and on the sites you switch on, and leaves every other site alone until you choose all sites. Its menu lists the chosen sites, and any of them can be switched off.
 
 Tacet clears consent walls; it does not get around paywalls, so articles reserved for subscribers stay reserved.
 
