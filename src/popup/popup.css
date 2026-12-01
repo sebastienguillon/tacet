@@ -60,6 +60,7 @@ body {
 }
 h1,
 h2,
+h3,
 p,
 ol {
   margin: 0;
@@ -364,6 +365,84 @@ button:disabled:hover {
   cursor: default;
 }
 
+/* Chosen sites: a row that opens the list, its count and a chevron on the
+   right in Folder Grey, brightening on hover. */
+button.row {
+  flex: none;
+  width: 100%;
+  height: auto;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  text-align: left;
+}
+button.row:is(:hover, :active) {
+  border-color: var(--rule);
+  background: transparent;
+}
+.row .value {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--ease);
+}
+button.row:hover .value {
+  color: var(--paper);
+}
+
+/* The list of chosen sites takes the place of the page's controls, under the
+   same header and above the same foot. */
+.sites,
+body[data-view="sites"] > :is(.modes, .switches, .buttons, .result) {
+  display: none;
+}
+body[data-view="sites"] > .sites {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 14px;
+}
+.sites-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sites-head h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sites-head button {
+  flex: none;
+  padding: 0 14px;
+}
+.sites > p {
+  margin-top: 3px;
+  color: var(--grey);
+  font-size: 12px;
+}
+#sites-list h3 {
+  margin: 12px 0 0;
+  color: var(--grey);
+  font-size: 12px;
+  font-weight: 400;
+}
+#sites-list h3:first-child {
+  margin-top: 6px;
+}
+#sites-list .name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* What Tacet did: each change on a hairline, like bars on a staff. */
 body > * {
   flex: none;
@@ -387,7 +466,8 @@ body > .result {
 #notes:empty {
   display: none;
 }
-#list {
+#list,
+#sites-list {
   flex: 0 1 auto;
   min-height: 88px;
   margin-top: 4px;
@@ -402,7 +482,8 @@ body > .result {
   margin: 0;
 }
 /* More below: the last row fades out until the list is scrolled to its end. */
-#list[data-more] {
+#list[data-more],
+#sites-list[data-more] {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
 }
 #list li {

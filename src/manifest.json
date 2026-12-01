@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tacet",
-  "version": "2026.11.28",
+  "version": "2026.12.1",
   "description": "Hides consent walls, cookie popups and the scroll locks they leave, without clicking Accept or Refuse.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -21,7 +21,7 @@
       "run_at": "document_start",
       "all_frames": false,
       "css": ["content/tacet.css"],
-      "js": ["content/tacet.js"]
+      "js": ["sites.js", "content/tacet.js"]
     }
   ],
   "action": {

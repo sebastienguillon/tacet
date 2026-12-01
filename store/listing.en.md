@@ -20,7 +20,7 @@ How it finds them. Tacet recognises the most common consent tools and hides thei
 
 What it leaves alone. What you open yourself: a login form, a menu, a photo viewer. When you click a site's cookie settings link, its own dialog comes back for you to answer as you choose. Anti-bot checks such as CAPTCHAs are left in place.
 
-You stay in control. Tacet's menu lists what it hid on the page and why. From there you can hide what is left with Zap now, restore the page with Undo on this page, switch Tacet on or off for a site, or leave in place the cookie banners that do not block the page. You also choose where it runs: only on the sites you switch on, on all sites, or on none. Once installed, it runs only on the sites you switch on, and leaves every other site alone until you choose all sites.
+You stay in control. Tacet's menu lists what it hid on the page and why. From there you can hide what is left with Zap now, restore the page with Undo on this page, switch Tacet on or off for a site, or leave in place the cookie banners that do not block the page. You also choose where it runs: only on chosen sites, on all sites, or on none. Once installed, it runs on a starting list of news sites and on the sites you switch on, and leaves every other site alone until you choose all sites. Its menu lists the chosen sites, and any of them can be switched off.
 
 Tacet clears consent walls; it does not get around paywalls, so articles reserved for subscribers stay reserved.
 
@@ -97,6 +97,10 @@ Choose the listing's language at the top of Edit Product Page: English (US) take
 ## Release notes
 
 Pasted into the Release notes of each new version on addons.mozilla.org; the Chrome Web Store has no such field. 2026.10.20 was released on addons.mozilla.org only; 2026.11.22 is the first release on the Chrome Web Store.
+
+### 2026.12.1
+
+Chosen sites now starts with a list of news sites, subdomains included, so Tacet runs on them without being switched on. A new Chosen sites row in Tacet's menu counts the sites it runs on and lists them, each with its own switch: switch one off and Tacet leaves it alone. The sites you switched on yourself come first. With All sites, nothing changes.
 
 ### 2026.11.28
 

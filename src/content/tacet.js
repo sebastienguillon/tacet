@@ -1052,30 +1052,16 @@
     }
   }
 
-  // Settings in extension storage (src/popup/popup.js writes them):
-  //   mode: "sites" runs only on the sites switched on, "on" on every site, "off"
-  //         on none. src/background.js stores "sites" when Tacet is installed;
-  //         no mode stored means "on", the default before, so the installs from
-  //         before keep running where they ran;
-  //   sites: { host: true | false }, the user's choice for each site, which wins
-  //         over the mode's default in "on" and "sites";
-  //   disabledHosts: { host: true }, the sites switched off before modes existed.
-  // popup.js has the same rule in runsOn().
+  // The settings in extension storage, and the rule that says where Tacet runs
+  // with them, are in src/sites.js, which the manifest loads before this script.
   const SETTINGS = ["mode", "sites", "disabledHosts", "debug", "banners"];
-  function runsOn(s) {
-    if (s.mode === "off") return false;
-    const choice = s.sites?.[host];
-    if (typeof choice === "boolean") return choice;
-    if (s.disabledHosts?.[host] === true) return false;
-    return s.mode !== "sites";
-  }
 
   function applySettings(s) {
     settings.debug = TEST || !!s.debug;
     settings.banners = s.banners !== false;
     // Only a change in what the settings say for this host switches Tacet on or
     // off, so changing another setting does not undo a Zap or redo an Undo.
-    const on = runsOn(s);
+    const on = globalThis.tacetSites.runsOn(s, host);
     if (on !== siteOn) {
       siteOn = on;
       setActive(on);
