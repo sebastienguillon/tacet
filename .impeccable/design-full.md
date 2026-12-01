@@ -585,7 +585,9 @@ A near-neutral black with a faint olive cast, one engraving white, two greys and
 
 ### Layout
 
-One column, 340px wide on desktop (`popup-width`), padded 14px 16px 12px, capped at 600px tall. Past that height the change list gives way and scrolls while everything above and below stays put. Order, top to bottom: the brand row, then the host on the left and the rest on the right (48px tall, bottom-aligned) above a hairline. Under them come the segmented mode control and its hint, the two switch rows, Zap now and Undo side by side (8px apart, equal widths), the state sentence, notes and the change list, then the final double bar and the debug row.
+One column, 340px wide on desktop (`popup-width`), padded 14px 16px 12px, capped at 600px tall. Past that height the change list gives way and scrolls while everything above and below stays put. Order, top to bottom: the brand row, then the host on the left and the rest on the right (48px tall, bottom-aligned) above a hairline. Under them come the segmented mode control and its hint, the rows (Active on this site, the Chosen sites row, the banner option), Zap now and Undo side by side (8px apart, equal widths), the state sentence, notes and the change list, then the final double bar and the debug row.
+
+The list of chosen sites takes the place of everything between the header and the final double bar, which stay: its head (the 14px title on the left, a Done button on the right), a one-line Folder Grey note, then the sites in a list that scrolls under the height cap like the change list.
 
 The change list is a four-column grid (14px number, 58px kind, the selector, the time on the right), with the reason under the selector across the last two columns. Columns never change between rows.
 
@@ -614,6 +616,12 @@ Where Tacet runs: three real radio inputs in a fieldset (legend visually hidden)
 #### Switch rows
 
 The label on the left and the switch on the right, 44px minimum, 9px vertical padding, with the whole row as the hit target and a Staff Hairline between rows. The switch is a real checkbox with `role="switch"` over a 44px by 26px pill. Off, the track is Folder Edge and the thumb Folder Grey. On, the track is lime and the thumb Folder Black, slid 18px. A disabled switch fades to 35% opacity and its row label turns Folder Grey. Focus draws a 2px lime ring at 2px offset around the track.
+
+#### The Chosen sites row and its list
+
+The Chosen sites row sits between the two switch rows and has their height and hairlines. It is a real button drawn as a row: the label on the left, and on the right the number of sites Chosen sites runs on in tabular Folder Grey figures and a `›`, both turning engraving white on hover. It never takes a fill or a border of its own. It opens the list of chosen sites in place, Done closes it, and focus moves to Done and back to the row.
+
+The list has two groups, each under a 12px Folder Grey heading: Switched on by you (only when there is one), then Default sites, with their subdomains. Each site is a switch row with the host on the left in body text, one line with an ellipsis, never monospace. A site switched off stays in place until the list is closed. The list fades out at its foot while more is below, as the change list does.
 
 #### Buttons
 

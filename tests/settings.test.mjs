@@ -1,7 +1,8 @@
-// Where Tacet runs: the mode (chosen sites, every site, off), the choice for each
-// site, and the popup that sets them. The content script runs with a stand-in for
-// the extension storage and messaging, in Chromium and Firefox, on a fixture
-// served at https://news.example/ so the site has a host name.
+// Where Tacet runs: the mode (chosen sites, every site, off), the default sites,
+// the choice for each site, and the popup that sets them. The content script runs
+// with a stand-in for the extension storage and messaging, in Chromium and
+// Firefox, on a fixture served at https://news.example/ so the site has a host
+// name, and at lefigaro.fr and its subdomains, a default site.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -11,7 +12,10 @@ import { chromium, firefox } from "playwright";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SRC = resolve(here, "../src");
-const js = await readFile(join(SRC, "content/tacet.js"), "utf8");
+// The manifest loads src/sites.js, then the content script.
+const js = (
+  await Promise.all(["sites.js", "content/tacet.js"].map((f) => readFile(join(SRC, f), "utf8")))
+).join("\n");
 const css = await readFile(join(SRC, "content/tacet.css"), "utf8");
 const page = await readFile(join(here, "fixtures/cases.html"), "utf8");
 const popupUrl = pathToFileURL(join(SRC, "popup/popup.html")).href;
@@ -74,8 +78,9 @@ for (const [engine, type] of [
     before(async () => {
       browser = await type.launch();
       ctx = await browser.newContext({ viewport: { width: 1200, height: 800 } });
-      await ctx.route(/^https:\/\/(www\.)?news\.example\//, (route) =>
-        route.fulfill({ contentType: "text/html", body: page }),
+      await ctx.route(
+        /^https:\/\/(?:(?:www\.)?news\.example|(?:[a-z]+\.)?lefigaro\.fr)\//,
+        (route) => route.fulfill({ contentType: "text/html", body: page }),
       );
     });
     after(() => browser?.close());
@@ -107,6 +112,19 @@ for (const [engine, type] of [
         { mode: "sites", sites: { [HOST]: true } },
         ACTIVE,
         `https://www.${HOST}/`,
+      ],
+      ["chosen sites, a default site: runs", { mode: "sites" }, ACTIVE, "https://www.lefigaro.fr/"],
+      [
+        "chosen sites, a default site's subdomain: runs",
+        { mode: "sites" },
+        ACTIVE,
+        "https://madame.lefigaro.fr/",
+      ],
+      [
+        "chosen sites, a default site switched off: leaves its subdomains alone",
+        { mode: "sites", sites: { "lefigaro.fr": false } },
+        UNTOUCHED,
+        "https://madame.lefigaro.fr/",
       ],
       [
         "off: leaves the page alone, whatever the site's choice",
@@ -268,7 +286,98 @@ for (const [engine, type] of [
           ],
         );
         assert.deepEqual(await view(p), { mode: "sites", site: false, siteEnabled: true });
-        assert.equal(await p.textContent("#hint"), "Runs only on the sites you switch on.");
+        assert.equal(
+          await p.textContent("#hint"),
+          "Runs only on chosen sites. Switch a site on to add it.",
+        );
+        await p.close();
+      });
+
+      test("chosen sites: a default site and its subdomains are on", async () => {
+        for (const host of ["lefigaro.fr", "madame.lefigaro.fr"]) {
+          const p = await popup({ mode: "sites" }, { ...STATUS, host });
+          assert.deepEqual(await view(p), { mode: "sites", site: true, siteEnabled: true }, host);
+          await p.close();
+        }
+      });
+
+      // The rows of the list of chosen sites, by group: [host, switched on].
+      const listed = (p) =>
+        p.$$eval("#sites-list [role=group]", (groups) =>
+          groups.map((g) => [
+            document.getElementById(g.getAttribute("aria-labelledby")).textContent,
+            [...g.querySelectorAll("input")].map((i) => [i.dataset.host, i.checked]),
+          ]),
+        );
+      const shown = (p) =>
+        p.evaluate(() => ({
+          sites: getComputedStyle(document.querySelector(".sites")).display !== "none",
+          controls: getComputedStyle(document.querySelector(".switches")).display !== "none",
+          focus: document.activeElement?.id,
+        }));
+
+      test("the list of chosen sites", async (t) => {
+        const p = await popup({ mode: "sites", sites: { [HOST]: true, "lemonde.fr": false } });
+        const defaults = await p.evaluate(() => [...globalThis.tacetSites.DEFAULTS]);
+        const count = () => p.textContent("#site-count");
+
+        await t.test(
+          "the count: sites switched on, and default sites not switched off",
+          async () => assert.equal(await count(), String(defaults.length)), // news.example, not lemonde.fr
+        );
+
+        await p.click("#show-sites");
+        await t.test("opens in place of the page's controls", async () =>
+          assert.deepEqual(await shown(p), { sites: true, controls: false, focus: "sites-done" }),
+        );
+        await t.test("lists the sites switched on, then the default sites", async () =>
+          assert.deepEqual(await listed(p), [
+            ["Switched on by you", [[HOST, true]]],
+            [
+              "Default sites, with their subdomains",
+              defaults.map((site) => [site, site !== "lemonde.fr"]),
+            ],
+          ]),
+        );
+
+        await p.uncheck('#sites-list input[data-host="lefigaro.fr"]');
+        await p.uncheck(`#sites-list input[data-host="${HOST}"]`);
+        await p.waitForTimeout(50);
+        await t.test("its switches record the choices and update the count", async () => {
+          assert.deepEqual((await stored(p)).sites, {
+            [HOST]: false,
+            "lemonde.fr": false,
+            "lefigaro.fr": false,
+          });
+          assert.equal(await count(), String(defaults.length - 2));
+        });
+        await t.test("a site switched off stays listed while the list is open", async () =>
+          assert.equal((await listed(p))[0][1][0][0], HOST),
+        );
+
+        await p.click("#sites-done");
+        await t.test("Done goes back to the page's controls, this site now off", async () => {
+          assert.deepEqual(await shown(p), { sites: false, controls: true, focus: "show-sites" });
+          assert.deepEqual(await view(p), { mode: "sites", site: false, siteEnabled: true });
+        });
+
+        await p.click("#show-sites");
+        await t.test("reopened, it lists only the default sites", async () =>
+          assert.deepEqual(
+            (await listed(p)).map(([group]) => group),
+            ["Default sites, with their subdomains"],
+          ),
+        );
+        await p.close();
+      });
+
+      test("a page without the content script: the list still opens", async () => {
+        const p = await popup({ mode: "sites" }, null);
+        await p.click("#show-sites");
+        assert.equal((await shown(p)).sites, true);
+        await p.uncheck('#sites-list input[data-host="lefigaro.fr"]');
+        await p.waitForTimeout(50);
+        assert.deepEqual((await stored(p)).sites, { "lefigaro.fr": false });
         await p.close();
       });
 
