@@ -37,7 +37,7 @@ Firefox removes temporarily loaded extensions when the browser restarts. `pnpm s
 
 ## Using it
 
-Tacet works on its own as pages load, on the sites where it runs. A new install starts in **Chosen sites**: Tacet runs on a default list of news sites and leaves every other site alone until you switch it on for that site (**Active on this site**) or choose **All sites**. The default sites are 20min.ch, 20minutes.fr, actu.fr, cnews.fr, edition.cnn.com, foxnews.com, fr.euronews.com, franceinfo.fr, humanite.fr, lavoixdunord.fr, lefigaro.fr, lemonde.fr, leparisien.fr, letelegramme.fr, linternaute.com, mesinfos.fr, nytimes.com, ouest-france.fr, radiofrance.fr, sudouest.fr and tf1info.fr, each with its subdomains (`src/sites.js`). The toolbar popup can:
+Tacet works on its own as pages load, on the sites where it runs. A new install starts in **Chosen sites**: Tacet runs on a default list of 121 European and US news and media sites, each with its subdomains (`src/sites.js`), and leaves every other site alone until you switch it on for that site (**Active on this site**) or choose **All sites**. The toolbar popup can:
 
 - choose where Tacet runs: **Chosen sites** (the default: only the default sites and the sites you switch on), **All sites**, or **Off**;
 - switch Tacet on or off for the current site (**Active on this site**). In **Chosen sites** this adds the site, in **All sites** it makes an exception; the choice is kept when you change modes, and **Off** overrides it. A site is its host name without `www.`, so `www.example.com` and `example.com` are one site and `news.example.com` is another; only a default site covers its subdomains, and a choice made for a subdomain still wins;

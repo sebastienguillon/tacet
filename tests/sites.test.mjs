@@ -40,11 +40,13 @@ describe("default sites", () => {
     assert.equal(defaultSite("lefigaro.fr"), "lefigaro.fr");
     assert.equal(defaultSite("madame.lefigaro.fr"), "lefigaro.fr");
     assert.equal(defaultSite("a.b.lefigaro.fr"), "lefigaro.fr");
+    assert.equal(defaultSite("edition.cnn.com"), "cnn.com");
+    assert.equal(defaultSite("fr.euronews.com"), "euronews.com");
     for (const host of [
       "notlefigaro.fr",
       "lefigaro.fr.example",
       "figaro.fr",
-      "cnn.com",
+      "cnn.example",
       "news.example",
     ])
       assert.equal(defaultSite(host), null, host);
