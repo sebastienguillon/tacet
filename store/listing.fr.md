@@ -83,6 +83,10 @@ Choisissez la langue de la fiche en haut de Edit Product Page : Français prend 
 
 Collées dans les notes de version (Release notes) de chaque nouvelle version sur addons.mozilla.org ; le Chrome Web Store n’a pas ce champ. La version 2026.10.20 n’est sortie que sur addons.mozilla.org ; 2026.11.22 est la première sur le Chrome Web Store.
 
+### 2026.12.12
+
+Chosen sites commence maintenant avec 121 sites d’information et de médias européens et américains, sous-domaines compris, afin que Tacet agisse d’emblée sur bien plus de sites sans avoir à les activer un par un. Comme avant, chaque site de la liste peut être désactivé depuis Chosen sites dans le menu de Tacet, et vos propres choix sont conservés. Avec All sites, rien ne change.
+
 ### 2026.12.1
 
 Chosen sites commence maintenant avec une liste de sites d’information, sous-domaines compris : Tacet s’y exécute sans qu’il faille les activer. Une nouvelle ligne Chosen sites dans le menu de Tacet compte les sites où il s’exécute et les liste, chacun avec son interrupteur : désactivez-en un, et Tacet n’y touche plus. Les sites que vous avez activés vous-même viennent en premier. Avec All sites, rien ne change.

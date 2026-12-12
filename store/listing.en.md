@@ -98,6 +98,10 @@ Choose the listing's language at the top of Edit Product Page: English (US) take
 
 Pasted into the Release notes of each new version on addons.mozilla.org; the Chrome Web Store has no such field. 2026.10.20 was released on addons.mozilla.org only; 2026.11.22 is the first release on the Chrome Web Store.
 
+### 2026.12.12
+
+Chosen sites now starts with 121 European and US news and media sites, subdomains included, so Tacet works out of the box on many more sites without needing to switch each one on. As before, any site in the list can be switched off from Chosen sites in Tacet's menu, and your own choices stay intact. With All sites, nothing changes.
+
 ### 2026.12.1
 
 Chosen sites now starts with a list of news sites, subdomains included, so Tacet runs on them without being switched on. A new Chosen sites row in Tacet's menu counts the sites it runs on and lists them, each with its own switch: switch one off and Tacet leaves it alone. The sites you switched on yourself come first. With All sites, nothing changes.
