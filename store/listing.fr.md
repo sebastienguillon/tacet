@@ -77,7 +77,7 @@ Choisissez la langue de la fiche en haut de Edit Product Page : Français prend 
 - Site d’assistance : https://sebastienguillon.github.io/tacet/fr/aide.html
 - Licence : MIT.
 - Politique de confidentialité : non requise, car Tacet déclare dans son manifeste ne collecter aucune donnée.
-- Le code n’est ni regroupé ni minifié : aucune archive des sources n’est demandée.
+- Code source : sélectionnez **No** à « Do You Need to Submit Source Code? » — le code n’est ni regroupé ni minifié, aucune archive des sources n’est demandée.
 
 ## Notes de version
 
