@@ -92,7 +92,7 @@ Choose the listing's language at the top of Edit Product Page: English (US) take
 - Support site: https://sebastienguillon.github.io/tacet/support.html
 - License: MIT License.
 - Privacy policy: not required, as Tacet declares in its manifest that it collects no data.
-- The code is not bundled or minified, so no source archive is needed.
+- Source code: select **No** when asked “Do You Need to Submit Source Code?” — the code is not bundled or minified, so no source archive is needed.
 
 ## Release notes
 
